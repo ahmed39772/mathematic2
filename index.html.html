@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار تفاعلي في الهندسة وحساب المثلثات | MR / Ahmed Hamada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================
+       CSS Design Tokens & Reset
+       ============================ */
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;       /* Academic Teal */
+      --primary-hover: #0d625c;
+      --primary-soft: #ccfbf1;
+      --primary-tint: #f0fdfa;
+      --accent: #0284c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, #e6f4f1 0%, #f1f5f9 45%, #e2e8f0 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.7;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ============================
+       Math Direction Helper
+       ============================ */
+    .math {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-weight: 600;
+    }
+
+    /* ============================
+       Buttons
+       ============================ */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0d625c 0%, #0f766e 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.25);
+    }
+
+    .btn-danger:hover {
+      background: #991b1b;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    /* ============================
+       Start Screen
+       ============================ */
+    .start-wrapper {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .start-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 40px 32px;
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .start-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #0f766e, #14b8a6, #0284c7);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-tint);
+      color: var(--primary);
+      border: 1px solid var(--primary-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .start-card h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .start-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      font-weight: 600;
+    }
+
+    .info-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+      text-align: right;
+    }
+
+    .pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-tint);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .name-group {
+      text-align: right;
+      margin-bottom: 24px;
+    }
+
+    .name-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .name-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.8px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .name-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+    }
+
+    .name-error {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .start-footer-note {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    /* ============================
+       Sticky Quiz Header
+       ============================ */
+    .quiz-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .header-student {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-tint);
+      color: var(--primary);
+      border: 1.5px solid var(--primary-soft);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .timer-box.warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .timer-box.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+      animation: pulseTimer 1s infinite;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+      50% { transform: scale(1.03); box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #14b8a6);
+      transition: width 0.35s ease;
+    }
+
+    /* ============================
+       Quiz Toolbar & Navigator
+       ============================ */
+    .quiz-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .stats-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-chip strong {
+      color: var(--primary);
+    }
+
+    .navigator-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navigator-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 8px;
+    }
+
+    .nav-pill {
+      font-family: inherit;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-pill.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-pill.current {
+      outline: 2.5px solid #0284c7;
+      outline-offset: 2px;
+      font-weight: 800;
+    }
+
+    /* ============================
+       Question Card
+       ============================ */
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .q-number-badge {
+      background: var(--primary-tint);
+      color: var(--primary);
+      border: 1px solid var(--primary-soft);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-section-badge {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+
+    .svg-wrap {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 420px;
+      direction: ltr;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 210px;
+      display: block;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .option-btn {
+      font-family: inherit;
+      text-align: right;
+      background: #fff;
+      border: 1.8px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .option-btn:hover {
+      border-color: #14b8a6;
+      background: var(--primary-tint);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-tint);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .q-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* ============================
+       Modal & Toast
+       ============================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      max-width: 460px;
+      width: 100%;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary-tint);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .modal-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #b91c1c;
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(185, 28, 28, 0.35);
+      z-index: 300;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    /* ============================
+       Results Screen
+       ============================ */
+    .result-hero {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      padding: 34px 28px;
+      text-align: center;
+      margin: 22px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #0f766e, #10b981, #0284c7);
+    }
+
+    .score-ring {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      margin: 16px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--primary) 0%, #e2e8f0 0%);
+      position: relative;
+    }
+
+    .score-ring-inner {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-pct {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-frac {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .perf-badge {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .perf-excellent { background: #dcfce7; color: #15803d; }
+    .perf-verygood { background: #e0f2fe; color: #0369a1; }
+    .perf-good { background: #fef3c7; color: #b45309; }
+    .perf-review { background: #fee2e2; color: #b91c1c; }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .metric-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .review-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-card.is-correct { border-right: 5px solid var(--success); }
+    .review-card.is-wrong { border-right: 5px solid var(--danger); }
+    .review-card.is-unanswered { border-right: 5px solid var(--warning); }
+
+    .review-status {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .status-correct { background: var(--success-bg); color: var(--success); }
+    .status-wrong { background: var(--danger-bg); color: var(--danger); }
+    .status-unanswered { background: var(--warning-bg); color: var(--warning); }
+
+    .review-opt {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .review-opt.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: #14532d;
+    }
+
+    .review-opt.opt-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #7f1d1d;
+    }
+
+    .explanation-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.93rem;
+      color: #0c4a6e;
+    }
+
+    .explanation-box strong {
+      color: #0369a1;
+    }
+
+    .footer-brand {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* ============================
+       Responsive & Print
+       ============================ */
+    @media (max-width: 720px) {
+      .info-pills { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+      .result-metrics { grid-template-columns: repeat(2, 1fr); }
+      .start-card { padding: 28px 18px; }
+      .start-card h1 { font-size: 1.45rem; }
+      .question-card { padding: 18px; }
+    }
+
+    @media print {
+      .quiz-header, .filter-tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .review-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ============================
+       1. START SCREEN
+       ============================ -->
+  <section id="startScreen" class="container">
+    <div class="start-wrapper">
+      <div class="start-card">
+        <div class="brand-badge">📐 MR / Ahmed Hamada</div>
+        <h1>اختبار تفاعلي في الهندسة وحساب المثلثات</h1>
+        <p class="start-subtitle">الصف الثالث الإعدادي — الفصل الدراسي الأول (التشابه والتمدد وحساب المثلثات)</p>
+
+        <div class="info-pills">
+          <div class="pill">
+            <span class="pill-icon">📝</span>
+            <span>28 سؤال اختيار من متعدد</span>
+          </div>
+          <div class="pill">
+            <span class="pill-icon">⏱️</span>
+            <span>مدة الاختبار: 40 دقيقة</span>
+          </div>
+          <div class="pill">
+            <span class="pill-icon">⚡</span>
+            <span>تسليم تلقائي عند انتهاء الوقت</span>
+          </div>
+          <div class="pill">
+            <span class="pill-icon">✏️</span>
+            <span>إمكانية تعديل الإجابات قبل التسليم</span>
+          </div>
+        </div>
+
+        <div class="name-group">
+          <label for="studentNameInput">اسم الطالب / الطالبة</label>
+          <input
+            type="text"
+            id="studentNameInput"
+            class="name-input"
+            placeholder="اكتب اسمك هنا لبدء الاختبار..."
+            autocomplete="off"
+          />
+          <div id="nameError" class="name-error">يرجى كتابة اسمك قبل بدء الاختبار.</div>
+        </div>
+
+        <button id="startQuizBtn" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.08rem;">
+          🚀 ابدأ الاختبار الآن
+        </button>
+
+        <p class="start-footer-note">الأقسام: التشابه ونظرية إقليدس • التمدد • النسب المثلثية • حل المثلث القائم</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       2. QUIZ SCREEN
+       ============================ -->
+  <section id="quizScreen" class="hidden">
+    <header class="quiz-header">
+      <div class="quiz-header-inner">
+        <div class="header-meta">
+          <span class="header-title">اختبار الهندسة وحساب المثلثات — MR / Ahmed Hamada</span>
+          <span class="header-student" id="headerStudentName">الطالب: —</span>
+        </div>
+
+        <div class="header-controls">
+          <div id="timerBox" class="timer-box" aria-live="polite">
+            <span>⏱</span>
+            <span id="timerDisplay">40:00</span>
+          </div>
+          <button id="submitTopBtn" class="btn btn-danger btn-sm">
+            تسليم الاختبار
+          </button>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div id="progressBarFill" class="progress-bar-fill"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Toolbar -->
+      <div class="quiz-toolbar">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="stats-chip">تمت الإجابة: <strong id="answeredCount">0</strong> / 28</span>
+          <span class="stats-chip">المتبقي: <strong id="unansweredCount">28</strong></span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="toggleViewBtn" class="btn btn-secondary btn-sm">
+            عرض كل الأسئلة
+          </button>
+          <button id="toggleNavBtn" class="btn btn-secondary btn-sm">
+            إخفاء لوحة الأسئلة
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Navigator -->
+      <div id="navigatorCard" class="navigator-card">
+        <div class="navigator-head">
+          <span>لوحة التنقل بين الأسئلة (1 – 28)</span>
+          <div class="legend">
+            <span><i class="legend-dot" style="background: var(--primary);"></i>تمت الإجابة</span>
+            <span><i class="legend-dot" style="background: #fff; border: 1.5px solid var(--border);"></i>لم يُجب</span>
+            <span><i class="legend-dot" style="background: #fff; border: 2px solid #0284c7;"></i>الحالي</span>
+          </div>
+        </div>
+        <div id="navGrid" class="nav-grid"></div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer"></div>
+
+      <!-- Bottom Submit CTA (visible in All mode) -->
+      <div id="allModeSubmitWrap" class="hidden" style="text-align: center; margin: 24px 0;">
+        <button id="submitBottomBtn" class="btn btn-primary" style="padding: 14px 36px; font-size: 1.05rem;">
+          ✅ إنهاء وتسليم الاختبار
+        </button>
+      </div>
+
+      <div class="footer-brand">MR / Ahmed Hamada — الصف الثالث الإعدادي</div>
+    </main>
+  </section>
+
+  <!-- ============================
+       3. CONFIRM SUBMIT MODAL
+       ============================ -->
+  <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-icon">📋</div>
+      <h3>تأكيد تسليم الاختبار</h3>
+      <p id="confirmModalText">هل أنت متأكد من رغبتك في تسليم الاختبار الآن؟</p>
+      <div class="modal-actions">
+        <button id="cancelSubmitBtn" class="btn btn-secondary">العودة للمراجعة</button>
+        <button id="confirmSubmitBtn" class="btn btn-danger">نعم، سلّم الاختبار</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       4. RESULTS & REVIEW SCREEN
+       ============================ -->
+  <section id="resultScreen" class="hidden">
+    <div class="container">
+      <div class="result-hero">
+        <div class="brand-badge">📊 نتيجة الاختبار — MR / Ahmed Hamada</div>
+        <h2 id="resultStudentHeading" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;">أحسنت!</h2>
+        <p id="resultSubNote" style="color: var(--text-muted); font-weight: 600;"></p>
+
+        <div id="scoreRing" class="score-ring">
+          <div class="score-ring-inner">
+            <span id="scorePct" class="score-pct">0%</span>
+            <span id="scoreFrac" class="score-frac">0 / 28</span>
+          </div>
+        </div>
+
+        <div id="perfBadge" class="perf-badge perf-excellent">ممتاز</div>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <div class="metric-val" id="resCorrect" style="color: var(--success);">0</div>
+            <div class="metric-label">إجابات صحيحة</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="resWrong" style="color: var(--danger);">0</div>
+            <div class="metric-label">إجابات خاطئة</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="resUnanswered" style="color: var(--warning);">0</div>
+            <div class="metric-label">لم يُجب عنها</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="resTimeUsed" style="color: var(--primary); direction: ltr;">00:00</div>
+            <div class="metric-label">الوقت المستغرق</div>
+          </div>
+        </div>
+
+        <div class="no-print" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <button id="retakeBtn" class="btn btn-primary">🔄 إعادة الاختبار</button>
+          <button onclick="window.print()" class="btn btn-secondary">🖨️ طباعة النتيجة</button>
+        </div>
+      </div>
+
+      <!-- Review Section -->
+      <div style="margin-top: 26px;">
+        <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 12px;">
+          🔍 المراجعة التفصيلية للأسئلة مع خطوات الحل
+        </h3>
+
+        <div class="filter-tabs no-print">
+          <button class="tab-btn active" data-filter="all">الكل (<span id="fAll">28</span>)</button>
+          <button class="tab-btn" data-filter="correct">الصحيحة (<span id="fCorrect">0</span>)</button>
+          <button class="tab-btn" data-filter="wrong">الخاطئة (<span id="fWrong">0</span>)</button>
+          <button class="tab-btn" data-filter="unanswered">لم يُجب عنها (<span id="fUnanswered">0</span>)</button>
+        </div>
+
+        <div id="reviewContainer"></div>
+      </div>
+
+      <div class="footer-brand">MR / Ahmed Hamada — الصف الثالث الإعدادي</div>
+    </div>
+  </section>
+
+  <script>
+    /* ============================================================
+       Inline SVG Diagram Helpers (Crisp, Labeled Geometric Figures)
+       ============================================================ */
+    const SVGS = {
+      q1: `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="30,125 220,125 220,30 85,30" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <polygon points="105,125 220,125 220,58 135,58" fill="#fde68a" stroke="#0f766e" stroke-width="2.2"/>
+        <rect x="208" y="113" width="12" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="16" y="130" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="226" y="130" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="226" y="34" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="72" y="28" font-size="13" font-weight="bold" fill="#991b1b">D</text>
+        <text x="98" y="143" font-size="13" font-weight="bold" fill="#0f766e">E</text>
+        <text x="226" y="62" font-size="13" font-weight="bold" fill="#0f766e">H</text>
+        <text x="121" y="54" font-size="13" font-weight="bold" fill="#0f766e">G</text>
+        <text x="148" y="22" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">6 cm</text>
+        <text x="176" y="52" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">4 cm</text>
+        <text x="162" y="142" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">5 cm</text>
+        <text x="66" y="142" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">x</text>
+      </svg>`,
+
+      q2: `<svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="38" width="76" height="76" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <text x="16" y="36" font-size="12" font-weight="bold" fill="#991b1b">A</text>
+        <text x="108" y="36" font-size="12" font-weight="bold" fill="#991b1b">D</text>
+        <text x="16" y="122" font-size="12" font-weight="bold" fill="#991b1b">B</text>
+        <text x="108" y="122" font-size="12" font-weight="bold" fill="#991b1b">C</text>
+        <text x="66" y="28" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">6 cm</text>
+        <line x1="66" y1="33" x2="66" y2="43" stroke="#b91c1c" stroke-width="2"/>
+        <line x1="66" y1="109" x2="66" y2="119" stroke="#b91c1c" stroke-width="2"/>
+        <line x1="23" y1="76" x2="33" y2="76" stroke="#b91c1c" stroke-width="2"/>
+        <line x1="99" y1="76" x2="109" y2="76" stroke="#b91c1c" stroke-width="2"/>
+
+        <rect x="155" y="18" width="102" height="102" fill="#e0f2fe" stroke="#0f766e" stroke-width="2.2"/>
+        <text x="142" y="22" font-size="12" font-weight="bold" fill="#0f766e">E</text>
+        <text x="262" y="22" font-size="12" font-weight="bold" fill="#0f766e">H</text>
+        <text x="142" y="124" font-size="12" font-weight="bold" fill="#0f766e">G</text>
+        <text x="262" y="124" font-size="12" font-weight="bold" fill="#0f766e">F</text>
+        <text x="206" y="73" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">? cm²</text>
+        <line x1="203" y1="13" x2="203" y2="23" stroke="#0f766e" stroke-width="1.8"/>
+        <line x1="209" y1="13" x2="209" y2="23" stroke="#0f766e" stroke-width="1.8"/>
+        <line x1="203" y1="115" x2="203" y2="125" stroke="#0f766e" stroke-width="1.8"/>
+        <line x1="209" y1="115" x2="209" y2="125" stroke="#0f766e" stroke-width="1.8"/>
+      </svg>`,
+
+      q3: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="75,24 165,24 120,76" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <polygon points="120,76 50,140 190,140" fill="#fde68a" stroke="#1e3a8a" stroke-width="2.2"/>
+        <text x="62" y="22" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="170" y="22" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="102" y="80" font-size="13" font-weight="bold" fill="#991b1b">E</text>
+        <text x="34" y="144" font-size="13" font-weight="bold" fill="#991b1b">D</text>
+        <text x="196" y="144" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="120" y="16" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">3 cm</text>
+        <text x="120" y="156" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">5 cm</text>
+        <text x="68" y="56" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">(x + 4)</text>
+        <text x="184" y="106" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">(2x − 8)</text>
+      </svg>`,
+
+      q4: `<svg viewBox="0 0 270 150" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="105,22 25,126 245,126" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <line x1="105" y1="22" x2="120" y2="126" stroke="#0f766e" stroke-width="2.2"/>
+        <text x="101" y="15" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="12" y="132" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="115" y="144" font-size="13" font-weight="bold" fill="#0f766e">D</text>
+        <text x="250" y="132" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="48" y="70" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">12 cm</text>
+        <text x="72" y="142" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">8 cm</text>
+        <text x="182" y="142" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">10 cm</text>
+        <text x="86" y="96" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">(x+4)</text>
+        <text x="196" y="68" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">(2x+3)</text>
+      </svg>`,
+
+      q5: `<svg viewBox="0 0 270 145" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="105,22 25,122 245,122" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <line x1="105" y1="22" x2="105" y2="122" stroke="#0f766e" stroke-width="2.2"/>
+        <rect x="105" y="110" width="11" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <path d="M97,31 L105,39 L114,30" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="101" y="15" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="12" y="128" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="100" y="140" font-size="13" font-weight="bold" fill="#0f766e">D</text>
+        <text x="250" y="128" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="65" y="138" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">9 cm</text>
+        <text x="175" y="138" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">DC = ?</text>
+        <text x="128" y="78" font-size="12" font-weight="bold" fill="#0f766e">12 cm</text>
+      </svg>`,
+
+      q6: `<svg viewBox="0 0 270 145" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="85,22 25,122 245,122" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <line x1="85" y1="22" x2="85" y2="122" stroke="#0f766e" stroke-width="2.2"/>
+        <rect x="85" y="110" width="11" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="81" y="15" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="12" y="128" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="80" y="140" font-size="13" font-weight="bold" fill="#0f766e">D</text>
+        <text x="250" y="128" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="55" y="138" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">3 cm</text>
+        <text x="165" y="138" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">9 cm</text>
+        <text x="42" y="68" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">BC = ?</text>
+      </svg>`,
+
+      q7: `<svg viewBox="0 0 260 145" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="35,124 230,124 195,28 115,28" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <polygon points="35,124 165,124 142,60 88,60" fill="#fde68a" stroke="#0f766e" stroke-width="2.2"/>
+        <text x="22" y="130" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="236" y="130" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="198" y="24" font-size="13" font-weight="bold" fill="#991b1b">D</text>
+        <text x="104" y="24" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="72" y="58" font-size="12" font-weight="bold" fill="#0f766e">E</text>
+        <text x="148" y="58" font-size="12" font-weight="bold" fill="#0f766e">F</text>
+        <text x="162" y="140" font-size="12" font-weight="bold" fill="#0f766e">G</text>
+        <text x="228" y="76" font-size="12" font-weight="bold" fill="#b91c1c">9 cm</text>
+        <text x="160" y="96" font-size="12" font-weight="bold" fill="#0f766e">x</text>
+        <text x="86" y="38" font-size="11" font-weight="bold" fill="#b91c1c">4</text>
+        <text x="48" y="72" font-size="11" font-weight="bold" fill="#1e3a8a">AB=12</text>
+      </svg>`,
+
+      q8: `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="35,24 35,126 230,126" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <line x1="84" y1="50" x2="84" y2="126" stroke="#0f766e" stroke-width="2.2"/>
+        <rect x="35" y="114" width="11" height="12" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+        <rect x="84" y="114" width="11" height="12" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+        <text x="22" y="24" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="22" y="132" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="235" y="132" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="80" y="42" font-size="12" font-weight="bold" fill="#0f766e">A'</text>
+        <text x="76" y="143" font-size="12" font-weight="bold" fill="#0f766e">B'</text>
+        <text x="12" y="78" font-size="12" font-weight="bold" fill="#b91c1c">4</text>
+        <text x="92" y="92" font-size="12" font-weight="bold" fill="#0f766e">3</text>
+        <text x="60" y="142" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">x</text>
+        <text x="157" y="142" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">6 cm</text>
+      </svg>`,
+
+      q14: `<svg viewBox="0 0 250 140" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="45,24 45,118 215,118" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <rect x="45" y="106" width="12" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="41" y="18" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="30" y="124" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="220" y="124" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="26" y="74" font-size="13" font-weight="bold" fill="#0f766e">y</text>
+        <text x="130" y="135" font-size="13" font-weight="bold" fill="#0f766e" text-anchor="middle">x</text>
+        <text x="142" y="64" font-size="13" font-weight="bold" fill="#b91c1c">10</text>
+        <text x="180" y="110" font-size="13" font-weight="bold" fill="#1e3a8a">θ</text>
+      </svg>`,
+
+      q17: `<svg viewBox="0 0 250 140" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="45,24 45,118 215,118" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <rect x="45" y="106" width="12" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="41" y="18" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="30" y="124" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="220" y="124" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="26" y="74" font-size="13" font-weight="bold" fill="#b91c1c">9</text>
+        <text x="142" y="64" font-size="13" font-weight="bold" fill="#0f766e">x</text>
+        <text x="180" y="110" font-size="13" font-weight="bold" fill="#1e3a8a">θ</text>
+      </svg>`,
+
+      q19: `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="60,26 60,126 175,126" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <line x1="60" y1="26" x2="185" y2="26" stroke="#0f766e" stroke-width="2.2"/>
+        <polygon points="185,26 176,21 176,31" fill="#0f766e"/>
+        <rect x="60" y="114" width="12" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="44" y="28" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="190" y="30" font-size="13" font-weight="bold" fill="#0f766e">D</text>
+        <text x="44" y="132" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="180" y="132" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="36" y="80" font-size="12" font-weight="bold" fill="#b91c1c">40</text>
+        <text x="118" y="143" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">30</text>
+        <text x="98" y="46" font-size="13" font-weight="bold" fill="#0f766e">θ</text>
+      </svg>`,
+
+      q20: `<svg viewBox="0 0 260 145" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="40,22 40,122 230,122" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <line x1="138" y1="74" x2="112" y2="122" stroke="#0f766e" stroke-width="2.2"/>
+        <rect x="40" y="110" width="12" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <path d="M132,85 L142,90 L148,79" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+        <text x="32" y="16" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="25" y="128" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="235" y="128" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="142" y="68" font-size="12" font-weight="bold" fill="#0f766e">D</text>
+        <text x="108" y="139" font-size="12" font-weight="bold" fill="#0f766e">E</text>
+        <text x="112" y="98" font-size="12" font-weight="bold" fill="#b91c1c">6</text>
+        <text x="188" y="92" font-size="12" font-weight="bold" fill="#b91c1c">8</text>
+        <text x="48" y="52" font-size="13" font-weight="bold" fill="#1e3a8a">θ</text>
+      </svg>`,
+
+      q21: `<svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="40,22 40,122 230,122" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <line x1="125" y1="67" x2="125" y2="122" stroke="#0f766e" stroke-width="2.2"/>
+        <rect x="40" y="110" width="11" height="12" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+        <rect x="125" y="110" width="11" height="12" fill="none" stroke="#0f766e" stroke-width="1.6"/>
+        <text x="34" y="16" font-size="13" font-weight="bold" fill="#991b1b">C</text>
+        <text x="24" y="128" font-size="13" font-weight="bold" fill="#991b1b">B</text>
+        <text x="235" y="128" font-size="13" font-weight="bold" fill="#991b1b">A</text>
+        <text x="122" y="59" font-size="12" font-weight="bold" fill="#0f766e">E</text>
+        <text x="120" y="140" font-size="12" font-weight="bold" fill="#0f766e">D</text>
+        <text x="12" y="76" font-size="12" font-weight="bold" fill="#b91c1c">12</text>
+        <text x="132" y="98" font-size="12" font-weight="bold" fill="#0f766e">x</text>
+        <text x="82" y="140" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle">y</text>
+        <text x="178" y="140" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="middle">8 cm</text>
+        <text x="195" y="114" font-size="13" font-weight="bold" fill="#1e3a8a">θ</text>
+      </svg>`,
+
+      q29: `<svg viewBox="0 0 250 140" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="45,28 45,118 215,118" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <rect x="45" y="106" width="12" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="130" y="135" font-size="13" font-weight="bold" fill="#b91c1c" text-anchor="middle">12</text>
+        <text x="142" y="64" font-size="13" font-weight="bold" fill="#b91c1c">13</text>
+        <text x="180" y="110" font-size="13" font-weight="bold" fill="#1e3a8a">θ</text>
+      </svg>`,
+
+      q30: `<svg viewBox="0 0 250 140" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="45,28 45,118 215,118" fill="#fef3c7" stroke="#1e3a8a" stroke-width="2.2"/>
+        <rect x="45" y="106" width="12" height="12" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+        <text x="26" y="76" font-size="13" font-weight="bold" fill="#0f766e">x</text>
+        <text x="142" y="64" font-size="13" font-weight="bold" fill="#b91c1c">5</text>
+        <text x="164" y="111" font-size="12" font-weight="bold" fill="#1e3a8a">35°</text>
+      </svg>`
+    };
+
+    /* ============================================================
+       ALL 30 QUESTIONS DATA (Balanced Answers A/B/C/D)
+       correctIndex: 0 = أ, 1 = ب, 2 = ج, 3 = د
+       ============================================================ */
+    const QUESTIONS = [
+      // Section 1: التشابه ونظرية إقليدس
+      {
+        id: 1,
+        section: "التشابه ونظرية إقليدس",
+        text: `إذا كان المضلع <span class="math">ABCD ~ EBHG</span> حيث <span class="math">DC = 6</span> سم، <span class="math">GH = 4</span> سم، <span class="math">EB = 5</span> سم، <span class="math">AE = x</span> سم، فإن قيمة <span class="math">x</span> تساوي:`,
+        svg: SVGS.q1,
+        options: [`<span class="math">1.5</span> سم`, `<span class="math">2.5</span> سم`, `<span class="math">3</span> سم`, `<span class="math">3.5</span> سم`],
+        correct: 1,
+        explanation: `نسبة التشابه = <span class="math">DC / GH = 6 / 4 = 1.5</span>. إذن <span class="math">AB / EB = (x + 5) / 5 = 1.5</span> ومنه <span class="math">x + 5 = 7.5 ⟹ x = 2.5</span> سم.`
+      },
+      {
+        id: 2,
+        section: "التشابه ونظرية إقليدس",
+        text: `في الشكل المقابل: <span class="math">DC // AB</span>، <span class="math">AB = 3</span> سم، <span class="math">CD = 5</span> سم، <span class="math">EC = (2x − 8)</span> سم، <span class="math">EB = (x + 4)</span> سم، والمثلثان <span class="math">ΔABE ~ ΔDCE</span>. فإن قيمة <span class="math">x</span> تساوي:`,
+        svg: SVGS.q3,
+        options: [`<span class="math">44</span>`, `<span class="math">22</span>`, `<span class="math">32</span>`, `<span class="math">12</span>`],
+        correct: 0,
+        explanation: `من التشابه: <span class="math">3 / 5 = (x + 4) / (2x − 8)</span>. بالضرب التبادلي: <span class="math">6x − 24 = 5x + 20 ⟹ x = 44</span>.`
+      },
+      {
+        id: 3,
+        section: "التشابه ونظرية إقليدس",
+        text: `في المثلث <span class="math">ABC</span>: <span class="math">AB = 12</span> سم، <span class="math">BD = 8</span> سم، <span class="math">DC = 10</span> سم، <span class="math">AD = (x + 4)</span> سم، <span class="math">AC = (2x + 3)</span> سم، والمثلثان <span class="math">ΔABD ~ ΔCBA</span>. فإن قيمة <span class="math">x</span> تساوي:`,
+        svg: SVGS.q4,
+        options: [`<span class="math">4</span>`, `<span class="math">8</span>`, `<span class="math">5</span>`, `<span class="math">6</span>`],
+        correct: 3,
+        explanation: `<span class="math">BC = 8 + 10 = 18</span> سم، ونسبة التشابه = <span class="math">12 / 18 = 2 / 3</span>. إذن <span class="math">(x + 4) / (2x + 3) = 2 / 3 ⟹ 3x + 12 = 4x + 6 ⟹ x = 6</span>.`
+      },
+      {
+        id: 4,
+        section: "التشابه ونظرية إقليدس",
+        text: `في المثلث <span class="math">ABC</span> القائم الزاوية في <span class="math">B</span>، إذا كان <span class="math">BD ⊥ AC</span>، وكان <span class="math">BD = 12</span> سم، <span class="math">AD = 9</span> سم، فإن طول <span class="math">DC</span> يساوي:`,
+        svg: SVGS.q5,
+        options: [`<span class="math">12</span> سم`, `<span class="math">15</span> سم`, `<span class="math">16</span> سم`, `<span class="math">20</span> سم`],
+        correct: 2,
+        explanation: `من نظرية إقليدس: <span class="math">BD² = AD × DC ⟹ 144 = 9 × DC ⟹ DC = 16</span> سم.`
+      },
+      {
+        id: 5,
+        section: "التشابه ونظرية إقليدس",
+        text: `في الشكل المقابل: <span class="math">ΔABC ~ ΔBDC</span>، وإذا كان <span class="math">CD = 3</span> سم، <span class="math">AD = 9</span> سم، فإن طول <span class="math">BC</span> يساوي:`,
+        svg: SVGS.q6,
+        options: [`<span class="math">6</span> سم`, `<span class="math">3√3</span> سم`, `<span class="math">9</span> سم`, `<span class="math">12</span> سم`],
+        correct: 0,
+        explanation: `<span class="math">AC = 3 + 9 = 12</span> سم. ومن التشابه / إقليدس: <span class="math">BC² = CD × CA = 3 × 12 = 36 ⟹ BC = 6</span> سم.`
+      },
+
+      // Section 2: التمدد
+      {
+        id: 6,
+        section: "التمدد",
+        text: `إذا كان المضلع <span class="math">EBGF</span> صورة المضلع <span class="math">ABCD</span> بتمدد مركزه <span class="math">B</span> ومعامله <span class="math">k</span>، حيث <span class="math">AB = 12</span> سم، <span class="math">AE = 4</span> سم، <span class="math">DC = 9</span> سم، <span class="math">FG = x</span> سم، فإن <span class="math">(k , x)</span> تساوي:`,
+        svg: SVGS.q7,
+        options: [`<span class="math">(1/3 , 3)</span>`, `<span class="math">(2/3 , 6)</span>`, `<span class="math">(3/4 , 6.75)</span>`, `<span class="math">(3/2 , 13.5)</span>`],
+        correct: 1,
+        explanation: `<span class="math">EB = 12 − 4 = 8</span> سم، إذن معامل التمدد <span class="math">k = 8 / 12 = 2/3</span>. ومنه <span class="math">x = (2/3) × 9 = 6</span> سم.`
+      },
+      {
+        id: 7,
+        section: "التمدد",
+        text: `إذا كانت <span class="math">A'B'</span> هي صورة <span class="math">AB</span> بتمدد مركزه <span class="math">C</span>، حيث <span class="math">AB = 4</span> سم، <span class="math">A'B' = 3</span> سم، <span class="math">B'C = 6</span> سم، <span class="math">BB' = x</span> سم، فإن قيمة (معامل التمدد , <span class="math">x</span>) هي:`,
+        svg: SVGS.q8,
+        options: [`<span class="math">(3/4 , 2)</span>`, `<span class="math">(4/3 , 2)</span>`, `<span class="math">(3/4 , 4)</span>`, `<span class="math">(1/2 , 6)</span>`],
+        correct: 0,
+        explanation: `معامل التمدد <span class="math">k = A'B' / AB = 3/4</span>. إذن <span class="math">B'C / BC = 6 / (6 + x) = 3/4 ⟹ 6 + x = 8 ⟹ x = 2</span> سم.`
+      },
+      {
+        id: 8,
+        section: "التمدد",
+        text: `صورة النقطة <span class="math">(-1 , 3)</span> بتمدد مركزه نقطة الأصل ومعامله <span class="math">4</span> هي:`,
+        options: [`<span class="math">(3 , 7)</span>`, `<span class="math">(-4 , 7)</span>`, `<span class="math">(-4 , 3)</span>`, `<span class="math">(-4 , 12)</span>`],
+        correct: 3,
+        explanation: `نضرب الإحداثيين في معامل التمدد <span class="math">4</span>: <span class="math">(-1 × 4 , 3 × 4) = (-4 , 12)</span>.`
+      },
+      {
+        id: 9,
+        section: "التمدد",
+        text: `صورة النقطة <span class="math">(-4 , 6)</span> بتمدد مركزه نقطة الأصل ومعامله <span class="math">1/2</span> هي:`,
+        options: [`<span class="math">(8 , 12)</span>`, `<span class="math">(-2 , 3)</span>`, `<span class="math">(-8 , 12)</span>`, `<span class="math">(2 , -3)</span>`],
+        correct: 1,
+        explanation: `نضرب الإحداثيين في <span class="math">1/2</span>: <span class="math">(-4 × 1/2 , 6 × 1/2) = (-2 , 3)</span>.`
+      },
+      {
+        id: 10,
+        section: "التمدد",
+        text: `إذا كانت النقطة <span class="math">P'(-4 , 2)</span> هي صورة النقطة <span class="math">P</span> بتمدد مركزه نقطة الأصل ومعامله <span class="math">2</span>، فإن النقطة <span class="math">P</span> هي:`,
+        options: [`<span class="math">(2 , 1)</span>`, `<span class="math">(-8 , 4)</span>`, `<span class="math">(-2 , 1)</span>`, `<span class="math">(2 , -1)</span>`],
+        correct: 2,
+        explanation: `لإيجاد الأصل نقسم إحداثيي الصورة على معامل التمدد <span class="math">2</span>: <span class="math">(-4 ÷ 2 , 2 ÷ 2) = (-2 , 1)</span>.`
+      },
+      {
+        id: 11,
+        section: "التمدد",
+        text: `معامل التمدد الذي مركزه نقطة الأصل <span class="math">O</span> ويحول النقطة <span class="math">(6 , -2)</span> إلى النقطة <span class="math">(3 , -1)</span> هو:`,
+        options: [`<span class="math">1/2</span>`, `<span class="math">2</span>`, `<span class="math">3</span>`, `<span class="math">1/3</span>`],
+        correct: 0,
+        explanation: `معامل التمدد <span class="math">k = 3 / 6 = -1 / -2 = 1/2</span>.`
+      },
+      {
+        id: 12,
+        section: "التمدد",
+        text: `النقطة <span class="math">A'(-4 , 2)</span> هي صورة <span class="math">A</span> بتمدد مركزه نقطة الأصل وقاعدته <span class="math">(x , y) → (3/2 x , 3/2 y)</span>، فإن النقطة <span class="math">A</span> هي:`,
+        options: [`<span class="math">(-6 , 3)</span>`, `<span class="math">(-8/3 , 4/3)</span>`, `<span class="math">(-8 , 4)</span>`, `<span class="math">(8/3 , -4/3)</span>`],
+        correct: 1,
+        explanation: `<span class="math">x = -4 ÷ (3/2) = -8/3</span>، و <span class="math">y = 2 ÷ (3/2) = 4/3</span>.`
+      },
+
+      // Section 3: النسب المثلثية والزوايا الخاصة
+      {
+        id: 13,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كان <span class="math">ΔABC</span> قائم الزاوية في <span class="math">B</span>، وكان <span class="math">sin θ = 3/5</span> والوتر <span class="math">AC = 10</span>، <span class="math">AB = x</span>، <span class="math">BC = y</span>، فإن قيمة <span class="math">sin²θ + cos²θ − tan θ</span> تساوي:`,
+        svg: SVGS.q14,
+        options: [`<span class="math">1/4</span>`, `<span class="math">3/4</span>`, `<span class="math">7/4</span>`, `<span class="math">1/2</span>`],
+        correct: 0,
+        explanation: `<span class="math">y = 10 × 3/5 = 6</span>، ومن فيثاغورس <span class="math">x = 8</span>. إذن <span class="math">tan θ = 6/8 = 3/4</span>. وبما أن <span class="math">sin²θ + cos²θ = 1</span> فإن المقدار = <span class="math">1 − 3/4 = 1/4</span>.`
+      },
+      {
+        id: 14,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كان <span class="math">cos 2θ / sin 4θ = 1</span> حيث <span class="math">θ</span> زاوية حادة، فإن قيمة <span class="math">θ</span> تساوي:`,
+        options: [`<span class="math">90°</span>`, `<span class="math">30°</span>`, `<span class="math">15°</span>`, `<span class="math">45°</span>`],
+        correct: 2,
+        explanation: `<span class="math">cos 2θ = sin 4θ</span> إذن الزاويتان متتامتان: <span class="math">2θ + 4θ = 90° ⟹ 6θ = 90° ⟹ θ = 15°</span>.`
+      },
+      {
+        id: 15,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كان <span class="math">sin(θ − 10) = cos(θ + 20)</span> حيث <span class="math">θ</span> زاوية حادة، فإن قيمة <span class="math">θ</span> تساوي:`,
+        options: [`<span class="math">30°</span>`, `<span class="math">40°</span>`, `<span class="math">45°</span>`, `<span class="math">50°</span>`],
+        correct: 1,
+        explanation: `<span class="math">(θ − 10) + (θ + 20) = 90° ⟹ 2θ + 10 = 90° ⟹ 2θ = 80° ⟹ θ = 40°</span>.`
+      },
+      {
+        id: 16,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `في المثلث <span class="math">ABC</span> القائم في <span class="math">B</span>، إذا كان <span class="math">sin θ = 3/5</span> والمقابل <span class="math">BC = 9</span> والوتر <span class="math">AC = x</span>، فإن قيمة <span class="math">x</span> تساوي:`,
+        svg: SVGS.q17,
+        options: [`<span class="math">4</span>`, `<span class="math">9</span>`, `<span class="math">12</span>`, `<span class="math">15</span>`],
+        correct: 3,
+        explanation: `<span class="math">9 / x = 3 / 5 ⟹ x = (9 × 5) / 3 = 15</span>.`
+      },
+      {
+        id: 17,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كانت <span class="math">A , B</span> زاويتان متتامتان وكان <span class="math">sin A = 12/13</span>، فما قيمة <span class="math">cos B</span>؟`,
+        options: [`<span class="math">12/13</span>`, `<span class="math">5/13</span>`, `<span class="math">5/12</span>`, `<span class="math">13/12</span>`],
+        correct: 0,
+        explanation: `للزاويتين المتتامتين (<span class="math">A + B = 90°</span>) يكون <span class="math">cos B = sin A = 12/13</span>.`
+      },
+      {
+        id: 18,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `في الشكل المقابل: <span class="math">CD // BA</span>، <span class="math">BC = 40</span>، <span class="math">BA = 30</span>، وزاوية <span class="math">BCD = θ</span>. ما قيمة <span class="math">tan θ</span>؟`,
+        svg: SVGS.q19,
+        options: [`<span class="math">3/4</span>`, `<span class="math">3/5</span>`, `<span class="math">4/5</span>`, `<span class="math">4/3</span>`],
+        correct: 3,
+        explanation: `بالتبادل <span class="math">m(∠A) = θ</span>، إذن <span class="math">tan θ = BC / BA = 40 / 30 = 4/3</span>.`
+      },
+      {
+        id: 19,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `في المثلث <span class="math">ABC</span> القائم في <span class="math">B</span>، حيث <span class="math">DE = 6</span>، <span class="math">DC = 8</span> (والمثلث <span class="math">CDE</span> قائم في <span class="math">D</span>)، وزاوية <span class="math">A = θ</span>. ما قيمة <span class="math">sin θ</span>؟`,
+        svg: SVGS.q20,
+        options: [`<span class="math">3/4</span>`, `<span class="math">4/5</span>`, `<span class="math">3/5</span>`, `<span class="math">4/3</span>`],
+        correct: 1,
+        explanation: `في المثلث القائم <span class="math">CDE</span> الوتر <span class="math">CE = √(6² + 8²) = 10</span>، وبالتناظر <span class="math">∠CED = θ</span>، إذن <span class="math">sin θ = 8 / 10 = 4/5</span>.`
+      },
+      {
+        id: 20,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `في المثلث <span class="math">ABC</span> القائم في <span class="math">B</span>، إذا كان <span class="math">tan θ = 3/4</span>، <span class="math">BC = 12</span> سم، <span class="math">AD = 8</span> سم، <span class="math">DE = x</span> سم، <span class="math">BD = y</span> سم، فإن <span class="math">(x , y)</span> تساوي:`,
+        svg: SVGS.q21,
+        options: [`<span class="math">(6 , 8)</span>`, `<span class="math">(8 , 6)</span>`, `<span class="math">(9 , 12)</span>`, `<span class="math">(6 , 16)</span>`],
+        correct: 0,
+        explanation: `<span class="math">x / 8 = 3 / 4 ⟹ x = 6</span> سم. وكذلك <span class="math">12 / (8 + y) = 3 / 4 ⟹ 8 + y = 16 ⟹ y = 8</span> سم.`
+      },
+      {
+        id: 21,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كان <span class="math">cos 4θ = 1/2</span> حيث <span class="math">4θ</span> زاوية حادة، فإن قيمة <span class="math">θ</span> تساوي:`,
+        options: [`<span class="math">10°</span>`, `<span class="math">20°</span>`, `<span class="math">15°</span>`, `<span class="math">30°</span>`],
+        correct: 2,
+        explanation: `بما أن <span class="math">cos 60° = 1/2</span>، إذن <span class="math">4θ = 60° ⟹ θ = 15°</span>.`
+      },
+      {
+        id: 22,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كان <span class="math">tan 3θ = √3</span> حيث <span class="math">3θ</span> زاوية حادة، فإن قيمة <span class="math">θ</span> تساوي:`,
+        options: [`<span class="math">15°</span>`, `<span class="math">20°</span>`, `<span class="math">30°</span>`, `<span class="math">60°</span>`],
+        correct: 1,
+        explanation: `بما أن <span class="math">tan 60° = √3</span>، إذن <span class="math">3θ = 60° ⟹ θ = 20°</span>.`
+      },
+      {
+        id: 23,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كان <span class="math">tan θ = 4 cos 60° sin 30°</span> حيث <span class="math">θ</span> زاوية حادة، فإن قيمة <span class="math">θ</span> تساوي:`,
+        options: [`<span class="math">45°</span>`, `<span class="math">30°</span>`, `<span class="math">60°</span>`, `<span class="math">15°</span>`],
+        correct: 0,
+        explanation: `<span class="math">tan θ = 4 × (1/2) × (1/2) = 1 ⟹ θ = 45°</span>.`
+      },
+      {
+        id: 24,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كان <span class="math">tan θ cos θ = (cos 45°)²</span> حيث <span class="math">θ</span> زاوية حادة، فإن قيمة <span class="math">θ</span> تساوي:`,
+        options: [`<span class="math">45°</span>`, `<span class="math">60°</span>`, `<span class="math">15°</span>`, `<span class="math">30°</span>`],
+        correct: 3,
+        explanation: `بما أن <span class="math">tan θ cos θ = sin θ</span> و <span class="math">(cos 45°)² = 1/2</span>، إذن <span class="math">sin θ = 1/2 ⟹ θ = 30°</span>.`
+      },
+      {
+        id: 25,
+        section: "النسب المثلثية والزوايا الخاصة",
+        text: `إذا كان <span class="math">tan(θ + 10) = √3</span> حيث <span class="math">θ</span> زاوية حادة، فإن قيمة <span class="math">θ</span> تساوي:`,
+        options: [`<span class="math">20°</span>`, `<span class="math">40°</span>`, `<span class="math">50°</span>`, `<span class="math">70°</span>`],
+        correct: 2,
+        explanation: `<span class="math">θ + 10 = 60° ⟹ θ = 50°</span>.`
+      },
+
+      // Section 4: إيجاد الزوايا والأضلاع المجهولة (حل المثلث القائم)
+      {
+        id: 26,
+        section: "حل المثلث القائم",
+        text: `إذا كان <span class="math">sin θ = 0.3</span> حيث <span class="math">θ</span> زاوية حادة، فإن قياس <span class="math">θ</span> لأقرب جزء من عشرة يساوي:`,
+        options: [`<span class="math">72.5°</span>`, `<span class="math">17.5°</span>`, `<span class="math">26.6°</span>`, `<span class="math">30°</span>`],
+        correct: 1,
+        explanation: `<span class="math">θ = sin⁻¹(0.3) ≈ 17.46° ≈ 17.5°</span>.`
+      },
+      {
+        id: 27,
+        section: "حل المثلث القائم",
+        text: `في المثلث القائم حيث المجاور للزاوية <span class="math">θ</span> يساوي <span class="math">12</span> والوتر يساوي <span class="math">13</span>، فإن قياس <span class="math">θ</span> تقريباً يساوي:`,
+        svg: SVGS.q29,
+        options: [`<span class="math">22.6°</span>`, `<span class="math">67.4°</span>`, `<span class="math">36.9°</span>`, `<span class="math">53.1°</span>`],
+        correct: 0,
+        explanation: `<span class="math">cos θ = 12 / 13 ⟹ θ = cos⁻¹(12/13) ≈ 22.62° ≈ 22.6°</span>.`
+      },
+      {
+        id: 28,
+        section: "حل المثلث القائم",
+        text: `في المثلث القائم حيث الزاوية الحادة <span class="math">35°</span> والوتر <span class="math">5</span> والضلع المقابل <span class="math">x</span>، فإن قيمة <span class="math">x</span> تقريباً تساوي:`,
+        svg: SVGS.q30,
+        options: [`<span class="math">4.1</span>`, `<span class="math">3.5</span>`, `<span class="math">7.1</span>`, `<span class="math">2.87</span>`],
+        correct: 3,
+        explanation: `<span class="math">sin 35° = x / 5 ⟹ x = 5 × sin 35° ≈ 2.87</span>.`
+      }
+    ];
+
+    const LETTERS = ['أ', 'ب', 'ج', 'د'];
+    const TOTAL_TIME_SECONDS = 40 * 60; // 40 minutes
+
+    /* ============================================================
+       Application State
+       ============================================================ */
+    let studentName = '';
+    let userAnswers = Array(QUESTIONS.length).fill(null);
+    let currentIndex = 0;
+    let viewMode = 'single'; // 'single' | 'all'
+    let timeLeft = TOTAL_TIME_SECONDS;
+    let timerInterval = null;
+    let quizSubmitted = false;
+    let activeReviewFilter = 'all';
+
+    /* ============================================================
+       DOM References
+       ============================================================ */
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const studentNameInput = document.getElementById('studentNameInput');
+    const nameError = document.getElementById('nameError');
+    const headerStudentName = document.getElementById('headerStudentName');
+    const timerBox = document.getElementById('timerBox');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const progressBarFill = document.getElementById('progressBarFill');
+    const answeredCountEl = document.getElementById('answeredCount');
+    const unansweredCountEl = document.getElementById('unansweredCount');
+    const navigatorCard = document.getElementById('navigatorCard');
+    const navGrid = document.getElementById('navGrid');
+    const questionsContainer = document.getElementById('questionsContainer');
+    const allModeSubmitWrap = document.getElementById('allModeSubmitWrap');
+    const toggleViewBtn = document.getElementById('toggleViewBtn');
+    const toggleNavBtn = document.getElementById('toggleNavBtn');
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmModalText = document.getElementById('confirmModalText');
+    const toastEl = document.getElementById('toast');
+
+    /* ============================================================
+       Helpers
+       ============================================================ */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showToast(msg, duration = 4500) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      setTimeout(() => toastEl.classList.add('hidden'), duration);
+    }
+
+    function updateStatsAndProgress() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const unanswered = QUESTIONS.length - answered;
+      answeredCountEl.textContent = answered;
+      unansweredCountEl.textContent = unanswered;
+      progressBarFill.style.width = `${(answered / QUESTIONS.length) * 100}%`;
+    }
+
+    /* ============================================================
+       Timer Logic (40 Minutes + Auto-Submit)
+       ============================================================ */
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = TOTAL_TIME_SECONDS;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        if (quizSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        timeLeft--;
+        updateTimerUI();
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          timeLeft = 0;
+          updateTimerUI();
+          showToast('انتهى وقت الاختبار! تم تسليم إجاباتك تلقائياً.', 5000);
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(timeLeft);
+      timerBox.classList.remove('warning', 'danger');
+      if (timeLeft <= 5 * 60) {
+        timerBox.classList.add('danger');
+      } else if (timeLeft <= 10 * 60) {
+        timerBox.classList.add('warning');
+      }
+    }
+
+    /* ============================================================
+       Navigator Rendering
+       ============================================================ */
+    function renderNavigator() {
+      navGrid.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-pill';
+        btn.textContent = q.id;
+        if (userAnswers[idx] !== null) btn.classList.add('answered');
+        if (viewMode === 'single' && idx === currentIndex) btn.classList.add('current');
+
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          if (viewMode === 'single') {
+            renderQuestions();
+            renderNavigator();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const targetCard = document.getElementById(`q-card-${idx}`);
+            if (targetCard) targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+        navGrid.appendChild(btn);
+      });
+    }
+
+    /* ============================================================
+       Question Card Builder
+       ============================================================ */
+    function createQuestionCard(q, idx) {
+      const card = document.createElement('article');
+      card.className = 'question-card';
+      card.id = `q-card-${idx}`;
+
+      const svgHtml = q.svg ? `<div class="svg-wrap">${q.svg}</div>` : '';
+
+      const optionsHtml = q.options.map((optText, optIdx) => {
+        const isSelected = userAnswers[idx] === optIdx;
+        return `
+          <button
+            type="button"
+            class="option-btn ${isSelected ? 'selected' : ''}"
+            data-qidx="${idx}"
+            data-oidx="${optIdx}"
+          >
+            <span class="option-letter">${LETTERS[optIdx]}</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join('');
+
+      const footerHtml = viewMode === 'single' ? `
+        <div class="q-footer-nav">
+          <button type="button" class="btn btn-secondary" id="prevBtn" ${idx === 0 ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''}>
+            → السؤال السابق
+          </button>
+          <span style="font-size:0.9rem;color:var(--text-light);font-weight:700;">
+            سؤال ${idx + 1} من ${QUESTIONS.length}
+          </span>
+          ${idx === QUESTIONS.length - 1
+            ? `<button type="button" class="btn btn-primary" id="finishInlineBtn">✅ تسليم الاختبار</button>`
+            : `<button type="button" class="btn btn-primary" id="nextBtn">السؤال التالي ←</button>`
+          }
+        </div>
+      ` : '';
+
+      card.innerHTML = `
+        <div class="q-header">
+          <span class="q-number-badge">السؤال ${q.id}</span>
+          <span class="q-section-badge">${q.section}</span>
+        </div>
+        <div class="q-text">${q.text}</div>
+        ${svgHtml}
+        <div class="options-grid">
+          ${optionsHtml}
+        </div>
+        ${footerHtml}
+      `;
+
+      // Attach option click listeners (modifiable freely before submit)
+      card.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizSubmitted) return;
+          const qIdx = Number(btn.dataset.qidx);
+          const oIdx = Number(btn.dataset.oidx);
+          userAnswers[qIdx] = oIdx;
+
+          // Update selection UI inside this card without full scroll jump
+          card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+
+          updateStatsAndProgress();
+          renderNavigator();
+        });
+      });
+
+      if (viewMode === 'single') {
+        const prevBtn = card.querySelector('#prevBtn');
+        const nextBtn = card.querySelector('#nextBtn');
+        const finishInlineBtn = card.querySelector('#finishInlineBtn');
+
+        if (prevBtn && idx > 0) {
+          prevBtn.addEventListener('click', () => {
+            currentIndex--;
+            renderQuestions();
+            renderNavigator();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            currentIndex++;
+            renderQuestions();
+            renderNavigator();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+        if (finishInlineBtn) {
+          finishInlineBtn.addEventListener('click', openConfirmModal);
+        }
+      }
+
+      return card;
+    }
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = '';
+      if (viewMode === 'single') {
+        allModeSubmitWrap.classList.add('hidden');
+        questionsContainer.appendChild(createQuestionCard(QUESTIONS[currentIndex], currentIndex));
+      } else {
+        allModeSubmitWrap.classList.remove('hidden');
+        QUESTIONS.forEach((q, idx) => {
+          questionsContainer.appendChild(createQuestionCard(q, idx));
+        });
+      }
+    }
+
+    /* ============================================================
+       Submit Modal & Grading Logic
+       ============================================================ */
+    function openConfirmModal() {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        confirmModalText.textContent = `لا يزال لديك (${unanswered}) سؤال لم تُجب عنه بعد. يمكنك العودة لإكمالها أو تسليم الاختبار الآن.`;
+      } else {
+        confirmModalText.textContent = `لقد أجبت على جميع الأسئلة (28/28). هل تريد تسليم الاختبار وعرض النتيجة الآن؟`;
+      }
+      confirmModal.classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      confirmModal.classList.add('hidden');
+    }
+
+    function submitQuiz(autoSubmitted = false) {
+      if (quizSubmitted) return;
+      quizSubmitted = true;
+      clearInterval(timerInterval);
+      closeConfirmModal();
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        if (userAnswers[idx] === null) unanswered++;
+        else if (userAnswers[idx] === q.correct) correct++;
+        else wrong++;
+      });
+
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      const timeUsedSec = TOTAL_TIME_SECONDS - timeLeft;
+
+      // Performance Badge
+      let perfText = 'يحتاج مراجعة';
+      let perfClass = 'perf-review';
+      if (pct >= 90) { perfText = 'ممتاز 🌟'; perfClass = 'perf-excellent'; }
+      else if (pct >= 75) { perfText = 'جيد جداً 👏'; perfClass = 'perf-verygood'; }
+      else if (pct >= 60) { perfText = 'جيد 👍'; perfClass = 'perf-good'; }
+
+      document.getElementById('resultStudentHeading').textContent = `نتيجة الطالب: ${studentName}`;
+      document.getElementById('resultSubNote').textContent = autoSubmitted
+        ? 'تم تسليم الاختبار تلقائياً عند انتهاء الوقت المحدد (40 دقيقة).'
+        : 'تم تسليم الاختبار بنجاح. راجع إجاباتك وخطوات الحل بالأسفل.';
+
+      document.getElementById('scorePct').textContent = `${pct}%`;
+      document.getElementById('scoreFrac').textContent = `${correct} / ${QUESTIONS.length}`;
+      document.getElementById('scoreRing').style.background =
+        `conic-gradient(var(--primary) ${pct}%, #e2e8f0 ${pct}%)`;
+
+      const perfBadge = document.getElementById('perfBadge');
+      perfBadge.textContent = perfText;
+      perfBadge.className = `perf-badge ${perfClass}`;
+
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resUnanswered').textContent = unanswered;
+      document.getElementById('resTimeUsed').textContent = formatTime(timeUsedSec);
+
+      document.getElementById('fAll').textContent = QUESTIONS.length;
+      document.getElementById('fCorrect').textContent = correct;
+      document.getElementById('fWrong').textContent = wrong;
+      document.getElementById('fUnanswered').textContent = unanswered;
+
+      activeReviewFilter = 'all';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      renderReview();
+
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       Detailed Review Rendering
+       ============================================================ */
+    function renderReview() {
+      const container = document.getElementById('reviewContainer');
+      container.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = userAnswers[idx];
+        const isUnanswered = userAns === null;
+        const isCorrect = userAns === q.correct;
+
+        if (activeReviewFilter === 'correct' && !isCorrect) return;
+        if (activeReviewFilter === 'wrong' && (isCorrect || isUnanswered)) return;
+        if (activeReviewFilter === 'unanswered' && !isUnanswered) return;
+
+        const card = document.createElement('div');
+        card.className = `review-card ${isUnanswered ? 'is-unanswered' : isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+        const statusBadge = isUnanswered
+          ? `<span class="review-status status-unanswered">لم يُجب عنها</span>`
+          : isCorrect
+            ? `<span class="review-status status-correct">إجابة صحيحة ✓</span>`
+            : `<span class="review-status status-wrong">إجابة خاطئة ✗</span>`;
+
+        const svgHtml = q.svg ? `<div class="svg-wrap">${q.svg}</div>` : '';
+
+        const optsHtml = q.options.map((optText, oIdx) => {
+          let cls = 'review-opt';
+          let tag = '';
+          if (oIdx === q.correct) {
+            cls += ' opt-correct';
+            tag = '<span>الإجابة الصحيحة ✓</span>';
+          } else if (oIdx === userAns && userAns !== q.correct) {
+            cls += ' opt-wrong';
+            tag = '<span>إجابتك ✗</span>';
+          }
+          return `<div class="${cls}"><div><strong>${LETTERS[oIdx]})</strong> ${optText}</div>${tag}</div>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number-badge">السؤال ${q.id} — ${q.section}</span>
+            ${statusBadge}
+          </div>
+          <div class="q-text" style="font-size:1.05rem;">${q.text}</div>
+          ${svgHtml}
+          <div>${optsHtml}</div>
+          <div class="explanation-box">
+            <strong>💡 خطوات الحل:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (!container.children.length) {
+        container.innerHTML = `<div class="review-card" style="text-align:center;color:var(--text-muted);font-weight:700;">لا توجد أسئلة ضمن هذا التصنيف.</div>`;
+      }
+    }
+
+    /* ============================================================
+       Event Listeners
+       ============================================================ */
+    document.getElementById('startQuizBtn').addEventListener('click', () => {
+      const val = studentNameInput.value.trim();
+      if (!val) {
+        nameError.style.display = 'block';
+        studentNameInput.focus();
+        return;
+      }
+      nameError.style.display = 'none';
+      studentName = val;
+      headerStudentName.textContent = `الطالب: ${studentName}`;
+
+      userAnswers = Array(QUESTIONS.length).fill(null);
+      currentIndex = 0;
+      quizSubmitted = false;
+
+      startScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+
+      updateStatsAndProgress();
+      renderNavigator();
+      renderQuestions();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    studentNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('startQuizBtn').click();
+    });
+
+    toggleViewBtn.addEventListener('click', () => {
+      viewMode = viewMode === 'single' ? 'all' : 'single';
+      toggleViewBtn.textContent = viewMode === 'single' ? 'عرض كل الأسئلة' : 'عرض سؤال بسؤال';
+      renderQuestions();
+      renderNavigator();
+    });
+
+    toggleNavBtn.addEventListener('click', () => {
+      const isHidden = navigatorCard.classList.toggle('hidden');
+      toggleNavBtn.textContent = isHidden ? 'إظهار لوحة الأسئلة' : 'إخفاء لوحة الأسئلة';
+    });
+
+    document.getElementById('submitTopBtn').addEventListener('click', openConfirmModal);
+    document.getElementById('submitBottomBtn').addEventListener('click', openConfirmModal);
+    document.getElementById('cancelSubmitBtn').addEventListener('click', closeConfirmModal);
+    document.getElementById('confirmSubmitBtn').addEventListener('click', () => submitQuiz(false));
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeReviewFilter = btn.dataset.filter;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderReview();
+      });
+    });
+
+    document.getElementById('retakeBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      resultScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
